@@ -130,5 +130,17 @@
     "storeId": "6844922879",
     "country": "us",
     "url": "https://apps.apple.com/us/app/kdramapals/id6844922879"
+  },
+  {
+    "name": "Tidemind",
+    "storeId": "6827504065",
+    "country": "us",
+    "url": "https://apps.apple.com/us/app/tidemind/id6827504065"
+  },
+  {
+    "name": "Moment Pick",
+    "storeId": "6845335417",
+    "country": "gb",
+    "url": "https://apps.apple.com/gb/app/moment-pick/id6845335417"
   }
 ]
