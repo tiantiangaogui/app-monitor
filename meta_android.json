@@ -14,11 +14,11 @@
       "score": 3.2,
       "ratings": 1207,
       "contentRating": "Mature 17+",
-      "updatedAt": "2026-12-18T15:41:58+08:00"
+      "updatedAt": "2026-12-18T18:36:39+08:00"
     },
     "com.nighttalk": {
       "name": "NightTalk",
-      "developer": "Gato Technology Limited",
+      "developer": "maab faisal",
       "packageName": "com.nighttalk",
       "genre": "Social",
       "releaseDate": "2024-02-29",
@@ -29,7 +29,7 @@
       "score": 3.2,
       "ratings": 1382,
       "contentRating": "Mature 17+",
-      "updatedAt": "2026-12-18T15:41:59+08:00"
+      "updatedAt": "2026-12-18T18:36:40+08:00"
     },
     "com.vd.wherestart": {
       "name": "WhereStart",
@@ -44,7 +44,7 @@
       "score": 2.8,
       "ratings": 243,
       "contentRating": "Mature 17+",
-      "updatedAt": "2026-12-18T15:41:59+08:00"
+      "updatedAt": "2026-12-18T18:36:41+08:00"
     },
     "com.fusionchat": {
       "name": "FusionChat",
@@ -59,7 +59,7 @@
       "score": 3.1,
       "ratings": 152,
       "contentRating": "Mature 17+",
-      "updatedAt": "2026-12-18T15:41:59+08:00"
+      "updatedAt": "2026-12-18T18:36:42+08:00"
     },
     "com.uiz.buzzlink": {
       "name": "BuzzLink",
@@ -67,14 +67,14 @@
       "packageName": "com.uiz.buzzlink",
       "genre": "Social",
       "releaseDate": "2026-08-24",
-      "version": "Varies with device",
+      "version": "1.56.1",
       "icon": "https://play-lh.googleusercontent.com/88E72m_3WZbzm-0LKf_KO6On2vy2bVvkD4Q_clGYU7nvdSnbv4q-QyYy1xbErVV4e4xDwLLmlsDwErXES0huUw",
-      "updatedDate": "",
+      "updatedDate": "2026-12-14",
       "installs": "10,000+",
       "score": null,
       "ratings": null,
       "contentRating": "Mature 17+",
-      "updatedAt": "2026-12-18T15:41:59+08:00"
+      "updatedAt": "2026-12-18T18:36:43+08:00"
     },
     "com.nighttalkpro": {
       "name": "NightTalk Pro",
@@ -89,7 +89,7 @@
       "score": 3.2,
       "ratings": 159,
       "contentRating": "Mature 17+",
-      "updatedAt": "2026-12-18T15:41:59+08:00"
+      "updatedAt": "2026-12-18T18:36:44+08:00"
     },
     "com.pokaplus": {
       "name": "PokaPlus-Live Video Chat",
@@ -104,7 +104,7 @@
       "score": 3.4,
       "ratings": 389,
       "contentRating": "Mature 17+",
-      "updatedAt": "2026-12-18T15:41:59+08:00"
+      "updatedAt": "2026-12-18T18:36:45+08:00"
     },
     "com.tikichat": {
       "name": "Tikichat",
@@ -112,14 +112,14 @@
       "packageName": "com.tikichat",
       "genre": "Social",
       "releaseDate": "2023-03-13",
-      "version": "Varies with device",
+      "version": "1.56.0",
       "icon": "https://play-lh.googleusercontent.com/bQjsv6jaHH58V4qqJcItBXQAbsr_KkmFUgxUV93UQHe-Qz689I3dvgdTGi_wJcvF36RuNEFQDz7AS1pNf9rjgA",
-      "updatedDate": "",
+      "updatedDate": "2026-10-23",
       "installs": "1,000+",
       "score": null,
       "ratings": null,
       "contentRating": "Mature 17+",
-      "updatedAt": "2026-12-18T15:42:00+08:00"
+      "updatedAt": "2026-12-18T18:36:46+08:00"
     },
     "com.lunacall": {
       "name": "LunaCall",
@@ -134,7 +134,7 @@
       "score": 3.0,
       "ratings": 60,
       "contentRating": "Mature 17+",
-      "updatedAt": "2026-12-18T15:42:00+08:00"
+      "updatedAt": "2026-12-18T18:36:48+08:00"
     }
   }
 }

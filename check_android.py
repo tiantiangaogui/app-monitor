@@ -13,6 +13,7 @@ import re
 import smtplib
 import sys
 import time
+import urllib.request
 from email.header import Header
 from email.mime.text import MIMEText
 from email.utils import formataddr
@@ -173,6 +174,29 @@ def fetch_play(package, country, lang, attempts=3, delay=5):
     raise last_error or RuntimeError("Google Play 查询失败")
 
 
+def fetch_page_meta(package, lang, country):
+    """Play 把部分商品页的详情数据下发改成了对象形式（数字键 "141"/"146"），
+    google-play-scraper 只按数组下标取，取不到 version 会回落成"Varies with device"、
+    updated 变成 None。这里直接读商品页 HTML，按结构取出这两个值兜底。"""
+    url = "https://play.google.com/store/apps/details?id=%s&hl=%s-%s&gl=%s" % (
+        package, lang, country, country)
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                      "(KHTML, like Gecko) Chrome/120.0 Safari/537.36",
+        "Accept-Language": "%s-%s,%s;q=0.9" % (lang, country, lang),
+    })
+    html = urllib.request.urlopen(req, timeout=25).read().decode("utf-8", "ignore")
+    extra = {}
+    m = re.search(r'":\[\[\["([0-9][0-9A-Za-z._-]{0,30})"\]\],'
+                  r'\[\[\[\d+\]\],\[\[\[\d+,"[^"]+"\]\]\]\]\]', html)
+    if m:
+        extra["version"] = m.group(1)
+    m = re.search(r'":\[\["[A-Z][a-z]{2} \d{1,2}, \d{4}",\[(\d{10,}),\d+\]\]\]', html)
+    if m:
+        extra["updated"] = int(m.group(1))
+    return extra
+
+
 def fill_from_snapshot(base, meta, pkg):
     """下架或网络未确认时，用最后一次在线的存档回填展示字段，避免页面空白。"""
     snap = (meta.get("apps") or {}).get(pkg)
@@ -222,15 +246,28 @@ def check_app(app, meta):
         base["status"] = "offline"
         return fill_from_snapshot(base, meta, pkg)
 
+    version = r.get("version") or ""
+    updated = r.get("updated")
+    if version in ("", "Varies with device") or updated is None:
+        try:
+            extra = fetch_page_meta(pkg, app.get("lang", "en"), app.get("country", "us"))
+        except Exception as e:
+            extra = {}
+            print("[页面补充] %s 失败：%s: %s" % (pkg, type(e).__name__, e))
+        if extra.get("version"):
+            version = extra["version"]
+        if updated is None and extra.get("updated"):
+            updated = extra["updated"]
+
     base.update({
         "status": "online",
         "name": r.get("title") or base["name"],
         "developer": r.get("developer", ""),
         "genre": r.get("genre", ""),
         "releaseDate": to_iso_date(r.get("released", "")),
-        "version": r.get("version", ""),
+        "version": version,
         "icon": r.get("icon", ""),
-        "updatedDate": to_iso_from_ts(r.get("updated")),
+        "updatedDate": to_iso_from_ts(updated),
         "installs": r.get("installs", ""),
         "score": round(r["score"], 1) if isinstance(r.get("score"), (int, float)) else None,
         "ratings": r.get("ratings"),
